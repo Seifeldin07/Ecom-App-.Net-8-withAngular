@@ -1,0 +1,113 @@
+/* حل مشكلة اختفاء الجزء العلوي تحت الـ Navbar */
+.main-basket-wrapper,
+.empty-basket-container {
+  margin-top: 110px; /* مسافة كافية تضمن نزول الجدول كاملاً تحت الـ Navbar */
+  padding-bottom: 40px;
+}
+
+.flex-container {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px; /* مسافة متناسقة بين الجدول وملخص الطلب */
+  align-items: flex-start;
+}
+
+.basket-container {
+  flex: 3;
+  width: 100%;
+}
+
+.custom-table {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fff;
+  width: 100%;
+  font-size: 1em;
+}
+
+.custom-table thead {
+  background-color: #17a2b8;
+  color: #fff;
+}
+
+.custom-table th,
+.custom-table td {
+  padding: 15px;
+  vertical-align: middle;
+}
+
+.custom-table tbody tr {
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.custom-table tbody tr:hover {
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.description {
+  font-size: 0.85rem;
+  color: #555;
+  max-width: 250px;
+}
+
+.btn {
+  margin: 0 5px;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+/* تعديل ملخص الطلب ليتحرك طبيعياً مع الـ Flexbox بدلاً من position: fixed */
+.order-summary-container {
+  flex: 1;
+  min-width: 280px;
+}
+
+.order-summary {
+  background-color: #f8f9fa;
+  color: #17a2b8;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 15px;
+  border-radius: 10px 10px 0 0;
+  font-weight: bold;
+}
+
+.order-details {
+  background-color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 0 0 10px 10px;
+  padding: 20px;
+}
+
+/* تنسيق الصورة وحمايتها من التشويه */
+.product-image {
+  width: 80px;      
+  height: 80px;     
+  object-fit: contain; 
+  background-color: #fff;
+  border-radius: 5px;
+  border: 1px solid #eee;
+}
+
+@media (max-width: 992px) {
+  .flex-container {
+    flex-direction: column; /* تحويل العناصر تحت بعض في الشاشات الصغيرة */
+  }
+  
+  .order-summary-container {
+    width: 100%;
+  }
+
+  .product-image {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 576px) {
+  .product-image {
+    width: 50px;
+    height: 50px;
+  }
+}

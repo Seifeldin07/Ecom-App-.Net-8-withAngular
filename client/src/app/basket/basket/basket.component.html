@@ -1,0 +1,65 @@
+@if (!basket || !basket.basketItems || basket.basketItems.length === 0) {
+  <div class="container empty-basket-container text-center">
+    <p class="text-danger fs-4 fw-bold">Your basket is empty</p>
+  </div>
+} @else {
+  <div class="container flex-container main-basket-wrapper">
+    <div class="basket-container">
+      <table class="table table-hover custom-table">
+        <thead>
+          <tr class="bg-info text-white">
+            <th>Product</th>
+            <th>Image</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of basket.basketItems; track item.id) {
+            <tr>
+              <td>
+                <a class="text-dark text-decoration-none fw-semibold" [routerLink]="['/shop/product-details', item.id]">
+                  {{ item.name }}
+                </a>
+              </td>
+              <td>
+                <img [src]="item.image?.startsWith('http') ? item.image : 'https://localhost:44344/' + item.image" 
+                     class="product-image img-fluid" 
+                     [alt]="item.name">
+              </td>
+              <td class="description">
+                {{ item.description }}
+              </td>
+              <td>{{ item.price | currency }}</td>
+              <td>
+                <button (click)="incrementQuantity(item)" class="btn btn-sm text-info">
+                  <i class="fa fa-plus"></i>
+                </button>
+                <span class="mx-2 fw-bold">{{ item['qunatity'] || item.quantity }}</span>
+                <button (click)="DecrementQuantity(item)" class="btn btn-sm text-danger">
+                  <i class="fa fa-minus"></i>
+                </button>
+              </td>
+              <td>{{ item.price * (item['qunatity'] || item.quantity) | currency }}</td>
+              <td>
+                <button (click)="RemoveBasket(item)" class="btn btn-danger btn-sm">
+                  <i class="fa fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="order-summary-container">
+      <app-order-total></app-order-total>
+      <!-- تم تعديل /Checkout إلى /checkout بحروف صغيرة -->
+      <a routerLink="/checkout" class="btn btn-dark w-100 mt-3">
+        proceed to checkout 
+      </a>
+    </div>
+  </div>
+}

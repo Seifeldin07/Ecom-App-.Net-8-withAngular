@@ -1,0 +1,142 @@
+@if (product) {
+<!-- تم تعديل الكلاس هنا لـ pt-5 mt-4 لإضافة المساحة الفاضية تحت البار وتكشيف الـ Category -->
+<div class="container pt-5 mt-4 mb-5">
+    <div class="row align-items-start">
+        <div class="col-md-5">
+            <div class="main-img text-center">
+                <!-- صورة الـ Zoom الرئيسية -->
+                @if (product.photos && product.photos.length > 0) {
+                    @if (selectedImage) {
+                        <lib-ngx-image-zoom
+                            [thumbImage]="selectedImage"
+                            [fullImage]="selectedImage"
+                            [magnification]="1.5"
+                            [enableScrollZoom]="true"
+                            [enableLens]="true"
+                            [lensWidth]="150"
+                            [lensHeight]="150">
+                        </lib-ngx-image-zoom>
+                    }
+                } @else {
+                    <img src="assets/images/placeholder.png" class="img-fluid" alt="No image available">
+                }
+
+                <!-- الصور المصغرة (Previews) -->
+                <div class="row my-3 previews">
+                    @for (item of product.photos; track $index) {
+                        <div class="col-3">
+                            <img class="img-thumbnail custom-preview cursor-pointer" 
+                                 [src]="item.imageName" 
+                                 (click)="selectImage(item.imageName)"
+                                 alt="Thumbnail">
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="main-description px-2">
+                <div class="category text-bold text-muted mb-2">
+                    Category: {{product.categoryName}}
+                </div>
+                
+                <div class="product-title text-bold my-3 fs-3 fw-bold">
+                    {{product.name}}
+                </div>
+
+                <div class="price-area my-4">
+                    <p class="old-price mb-1">
+                        <del>{{product.oldPrice | currency}}</del> 
+                        <span class="old-price-discount text-danger ms-2">
+                        ({{ calculateDiscount(product.oldPrice, product.newPrice) }}% off)</span>
+                    </p>
+                    <p class="new-price text-bold mb-1 fs-4 text-primary fw-bold">
+                        {{product.newPrice | currency}}
+                    </p>
+
+                    <!-- بداية تعديل الـ Quantity والـ Click Events -->
+                    <p class="text-danger mt-2">Quantity : {{ qunatity }}</p>
+                    <div class="d-flex align-items-center gap-2">
+                        <button (click)="decrementBasket()" class="btn btn-sm btn-danger text-white">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <span class="fw-bold px-2">{{ qunatity }}</span>
+                        <button (click)="incrementBasket()" class="btn btn-sm btn-dark text-white">
+                            <i class="fa fa-plus"></i>
+                        </button>
+                    </div>
+                    <!-- نهاية تعديل الـ Quantity -->
+                </div>
+
+                <div class="buttons d-flex my-4 gap-2">
+                    <button class="btn btn-outline-danger shadow-sm"><i class="fa fa-heart me-1"></i> Wishlist</button>
+                    <button (click)="AddToBasket()" class="btn btn-primary shadow-sm"><i class="fa fa-shopping-cart me-1"></i> Add to cart</button>
+                    <button routerLink="/shopping"  class="btn btn-dark shadow-sm"><i class="fa fa-shopping-bag me-1"></i> Shopping</button>
+                </div>
+
+                <div class="product-details my-4">
+                    <p class="details-title fw-bold mb-1">Product Details</p>
+                    <p class="description text-secondary">{{product.description}}</p>
+                </div>
+
+                <div class="row questions bg-light p-3 rounded my-3 align-items-center">
+                    <div class="col-md-1 text-center fs-3 text-primary">
+                        <i class="fa-brands fa-rocketchat"></i>
+                    </div>
+                    <div class="col-md-11 text-muted small">
+                        Have a question about our products at E-Store? Feel free to contact our representatives via live chat or email.
+                    </div>
+                </div>
+
+                <div class="delivery my-3">
+                    <p class="fw-bold mb-0"><i class="fa-solid fa-truck text-success me-2"></i>Delivery done in 3 days from date of purchase</p>
+                    <p class="text-secondary small">Order now to get this product delivery</p>
+                </div>
+                
+                <div class="delivery-options my-3">
+                    <p class="fw-bold mb-0"><i class="fa-solid fa-filter text-primary me-2"></i>Delivery options</p>
+                    <p class="text-secondary small">View delivery options here</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- قسم المنتجات المشابهة -->
+<div class="container similar-products my-5">
+    <hr>
+    <p class="display-6 fw-bold my-4">Similar Products</p>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="similar-product border rounded p-2 text-center">
+                <img class="w-100 rounded" src="assets/images/placeholder.png" alt="Preview">
+                <p class="title fw-bold mt-2 mb-1">Lovely black dress</p>
+                <p class="price text-primary fw-bold">$100</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="similar-product border rounded p-2 text-center">
+                <img class="w-100 rounded" src="assets/images/placeholder.png" alt="Preview">
+                <p class="title fw-bold mt-2 mb-1">Lovely Dress with patterns</p>
+                <p class="price text-primary fw-bold">$85</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="similar-product border rounded p-2 text-center">
+                <img class="w-100 rounded" src="assets/images/placeholder.png" alt="Preview">
+                <p class="title fw-bold mt-2 mb-1">Lovely fashion dress</p>
+                <p class="price text-primary fw-bold">$200</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="similar-product border rounded p-2 text-center">
+                <img class="w-100 rounded" src="assets/images/placeholder.png" alt="Preview">
+                <p class="title fw-bold mt-2 mb-1">Lovely red dress</p>
+                <p class="price text-primary fw-bold">$120</p>
+            </div>
+        </div>
+    </div>
+</div>
+}

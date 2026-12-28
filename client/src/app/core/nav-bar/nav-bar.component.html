@@ -1,0 +1,76 @@
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+  <div class="container">
+    <!-- Logo -->
+    <a routerLink="/" class="navbar-brand d-flex align-items-center">
+      <img src="./favicon.ico" class="logo me-2" alt="logo" />
+      <i class="text-white">E-Commerce</i>
+    </a>
+
+    <!-- Navbar Collapse Container -->
+    <div class="collapse navbar-collapse d-flex justify-content-between align-items-center">
+      <!-- Nav Links -->
+      <ul class="navbar-nav me-auto align-items-center">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/shop" routerLinkActive="active">Shopping</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="#">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="#">Best Sellers</a>
+        </li>
+      </ul>
+
+      <!-- Compact Search Bar -->
+      <form class="form-inline mx-auto" style="max-width: 220px; width: 100%">
+        <div class="input-group">
+          <input type="text" class="form-control" placeholder="Search ....." />
+          <div class="input-group-append">
+            <button class="btn btn-secondary" type="button">
+              <i class="material-icons">search</i>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Right Menu Icons & Dropdown -->
+      <ul class="navbar-nav ms-auto align-items-center">
+        
+        <!-- Cart Icon with MatBadge -->
+        <li class="nav-item me-3">
+          <a class="nav-link" routerLink="/basket">
+            <i [matBadge]="(count$ | async)?.basketItems?.length || 0" 
+               matBadgeColor="warn" 
+               class="material-icons">shopping_cart</i>
+          </a>
+        </li>
+
+        <!-- User Dropdown -->
+        <li class="nav-item dropdown">
+          <a (click)="ToggleDropDown()" 
+             class="nav-link dropdown-toggle" 
+             id="userDropdown" 
+             style="cursor: pointer">
+            <i class="material-icons">account_circle</i>
+          </a>
+          <div [ngClass]="{ show: visible }" class="dropdown-menu dropdown-menu-end shadow">
+            <a class="dropdown-item d-flex justify-content-between align-items-center" routerLink="/account/register">
+              Register <i class="fa fa-user-plus ms-2"></i>
+            </a>
+            <a class="dropdown-item d-flex justify-content-between align-items-center" routerLink="/account/login">
+              Login <i class="fa fa-sign-in ms-2"></i>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item d-flex justify-content-between align-items-center" routerLink="/orders">
+              My Orders <i class="fa fa-list ms-2"></i>
+            </a>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>

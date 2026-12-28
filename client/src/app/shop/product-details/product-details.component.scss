@@ -1,0 +1,83 @@
+.main-img {
+  text-align: center;
+  margin: 0 auto;
+}
+
+/* ضبط حجم حاوية الصورة الرئيسية لتصعد لأعلى وتماثل الفيديو */
+::ng-deep .ngxImageZoomContainer {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+
+  img {
+    max-height: 320px !important;
+    width: auto !important;
+    object-fit: contain !important;
+  }
+}
+
+// المعاينات (Previews)
+.previews {
+  img {
+    border: 2px solid #ddd;
+    padding: 5px;
+    transition: transform 0.3s ease-in-out;
+
+    &:hover {
+      transform: scale(1.1);
+      cursor: pointer;
+    }
+  }
+}
+
+// أجزاء المنتج والتفاصيل
+.product-title {
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.price-area {
+  font-size: 1.2rem;
+}
+
+.old-price-discount {
+  font-size: 0.9rem;
+  margin-left: 10px;
+}
+
+.details-title {
+  font-size: 1.3rem;
+  color: #ff6347;
+}
+
+.quantity {
+  input {
+    width: 70px;
+  }
+}
+
+// أزرار التحكم
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .block {
+    margin-right: 10px;
+  }
+
+  .custom-btn {
+    background-color: #ff6347;
+    color: white;
+    padding: 10px 10px;
+    border: none;
+    font-size: 14px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease-in-out;
+
+    &:hover {
+      background-color: #e5533d;
+    }
+  }
+}
