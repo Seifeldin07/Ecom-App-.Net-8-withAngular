@@ -1,0 +1,29 @@
+<section class="auth-page">
+  <div class="auth-card text-center" aria-live="polite">
+    @switch (status) {
+      @case ('loading') {
+        <div class="auth-icon"><span class="spinner-border" aria-hidden="true"></span></div>
+        <h1>Activating your account</h1>
+        <p class="auth-sub mb-0">Please wait a moment...</p>
+      }
+      @case ('success') {
+        <div class="auth-icon success" aria-hidden="true"><span class="material-icons">check_circle</span></div>
+        <h1>Your account is active</h1>
+        <p class="auth-sub">Taking you to the login page...</p>
+        <a routerLink="/account/login" class="btn btn-primary">Log in</a>
+      }
+      @case ('error') {
+        <div class="auth-icon danger" aria-hidden="true"><span class="material-icons">error_outline</span></div>
+        <h1>Could not activate</h1>
+        <p class="auth-sub">The link may be old or already used.</p>
+        <a routerLink="/account/login" class="btn btn-primary">Go to login</a>
+      }
+      @case ('invalid') {
+        <div class="auth-icon danger" aria-hidden="true"><span class="material-icons">link_off</span></div>
+        <h1>Invalid link</h1>
+        <p class="auth-sub">Please use the link from your activation email.</p>
+        <a routerLink="/account/login" class="btn btn-primary">Go to login</a>
+      }
+    }
+  </div>
+</section>

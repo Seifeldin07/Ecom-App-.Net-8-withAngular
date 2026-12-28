@@ -1,0 +1,93 @@
+<a class="visually-hidden-focusable" href="#main-content">Skip to main content</a>
+
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+    <div class="container">
+      <!-- Brand -->
+      <a routerLink="/" class="brand" (click)="closeMenus()">
+        <span class="brand-name">E-Commerce</span><span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <!-- Mobile: basket + menu buttons stay visible in the top bar -->
+      <div class="d-flex align-items-center gap-1 d-lg-none">
+        <a class="icon-btn" routerLink="/basket" aria-label="Basket" (click)="closeMenus()">
+          <span class="material-icons" aria-hidden="true">shopping_cart</span>
+          @if (basketCount$ | async; as count) {
+            <span class="cart-badge">{{ count }}</span>
+          }
+        </a>
+        <button
+          class="icon-btn"
+          type="button"
+          aria-controls="nav-panel"
+          [attr.aria-expanded]="menuOpen"
+          aria-label="Toggle menu"
+          (click)="menuOpen = !menuOpen"
+        >
+          <span class="material-icons" aria-hidden="true">{{ menuOpen ? 'close' : 'menu' }}</span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="nav-panel" [class.show]="menuOpen">
+        <!-- Links -->
+        <ul class="navbar-nav me-lg-3">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenus()">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/shop" routerLinkActive="active" (click)="closeMenus()">Shop</a>
+          </li>
+        </ul>
+
+        <!-- Search -->
+        <form class="search-form" role="search" (submit)="onSearch($event, q.value)">
+          <span class="material-icons search-icon" aria-hidden="true">search</span>
+          <input #q type="search" class="form-control" placeholder="Search products" aria-label="Search products" />
+        </form>
+
+        <!-- Actions -->
+        <ul class="navbar-nav ms-lg-auto actions">
+          <li class="nav-item">
+            <button class="icon-btn" type="button" (click)="toggleTheme()"
+                    [attr.aria-label]="(isDark$ | async) ? 'Switch to light mode' : 'Switch to dark mode'">
+              <span class="material-icons" aria-hidden="true">{{ (isDark$ | async) ? 'light_mode' : 'dark_mode' }}</span>
+            </button>
+          </li>
+
+          <li class="nav-item d-none d-lg-block">
+            <a class="icon-btn" routerLink="/basket" aria-label="Basket" (click)="closeMenus()">
+              <span class="material-icons" aria-hidden="true">shopping_cart</span>
+              @if (basketCount$ | async; as count) {
+                <span class="cart-badge">{{ count }}</span>
+              }
+            </a>
+          </li>
+
+          <li class="nav-item account">
+            <button class="icon-btn" type="button" aria-haspopup="true"
+                    [attr.aria-expanded]="accountOpen" aria-label="Account menu"
+                    (click)="accountOpen = !accountOpen">
+              <span class="material-icons" aria-hidden="true">account_circle</span>
+            </button>
+            @if (accountOpen) {
+              <div class="account-menu" role="menu">
+                @if (isLoggedIn$ | async) {
+                  <button class="account-item" type="button" role="menuitem" (click)="logout()">
+                    <span class="material-icons" aria-hidden="true">logout</span> Logout
+                  </button>
+                } @else {
+                  <a class="account-item" role="menuitem" routerLink="/account/login" (click)="closeMenus()">
+                    <span class="material-icons" aria-hidden="true">login</span> Login
+                  </a>
+                  <a class="account-item" role="menuitem" routerLink="/account/register" (click)="closeMenus()">
+                    <span class="material-icons" aria-hidden="true">person_add</span> Register
+                  </a>
+                }
+              </div>
+            }
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

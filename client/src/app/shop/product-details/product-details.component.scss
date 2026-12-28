@@ -1,0 +1,158 @@
+/* AI: product page. Colors/spacing come from the variables in styles.scss. */
+
+/* ---------- Gallery ---------- */
+.gallery-main {
+  position: relative;
+  background: var(--color-plate);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.no-image {
+  display: block;
+  width: 60%;
+  margin: var(--space-7) auto;
+}
+
+.discount-badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 2;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: #000;
+  font-weight: 800;
+  font-size: 0.9rem;
+  pointer-events: none; /* so the hover zoom under it keeps working */
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.thumb {
+  width: 72px;
+  height: 72px;
+  padding: var(--space-1);
+  background: var(--color-plate);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--color-border);
+  }
+
+  &.active {
+    border-color: var(--color-text);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+}
+
+/* ---------- Info ---------- */
+.category {
+  color: var(--color-muted);
+  margin-bottom: var(--space-2);
+}
+
+.product-title {
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  line-height: 0.95;
+  margin-bottom: var(--space-4);
+}
+
+.prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.price-new {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-size: 3.2rem;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.price-old {
+  color: var(--color-muted);
+  text-decoration: line-through;
+  font-size: 1.1rem;
+}
+
+.save {
+  color: var(--color-success);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.label {
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block: var(--space-5);
+}
+
+.description {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+
+  h2 {
+    font-size: 2rem;
+  }
+  p {
+    color: var(--color-muted);
+    line-height: 1.7;
+    white-space: pre-line;
+  }
+}
+
+.similar {
+  margin-top: var(--space-8);
+
+  .section-title {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1;
+    margin-bottom: var(--space-6);
+  }
+}
+
+.similar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-7) var(--space-5);
+}
+
+/* ---------- Loading skeleton ---------- */
+.gallery-skeleton {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-lg);
+}
+.line {
+  height: 1rem;
+  margin-bottom: var(--space-4);
+}
+.short { width: 30%; }
+.title { height: 2.2rem; width: 80%; }
+.price { height: 2rem; width: 40%; }
+.button { height: 3rem; width: 60%; }

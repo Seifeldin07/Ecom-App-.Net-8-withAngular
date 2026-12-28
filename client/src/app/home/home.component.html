@@ -1,0 +1,100 @@
+<!-- Hero: big headline on the left, one REAL product (the biggest saving) on a large stage on the right -->
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title" class="hero-title">Find your next device.</h1>
+    <p class="hero-text">Browse the whole catalog by category, see the real price, and add what you like to your basket.</p>
+    <div class="hero-actions">
+      <a routerLink="/shop" class="btn btn-accent btn-lg">Shop all products</a>
+      <a href="#categories" class="btn btn-outline-dark btn-lg">Browse categories</a>
+    </div>
+  </div>
+
+  <div class="hero-stage">
+    @if (loadingProducts) {
+      <div class="skeleton stage-skeleton" aria-hidden="true"></div>
+    } @else {
+      @if (featured; as item) {
+        <a class="stage" [routerLink]="['/shop', item.id]" [attr.aria-label]="'View ' + item.name">
+          <img class="stage-img" [src]="featuredImage" [alt]="item.name" (error)="onImageError($event)" />
+          @if (discountOf(item) > 0) {
+            <span class="stage-badge">{{ discountOf(item) }}% off</span>
+          }
+          <span class="stage-caption">
+            <span class="stage-name">{{ item.name }}</span>
+            <span class="stage-prices">
+              <span class="stage-price">{{ item.newPrice | currency }}</span>
+              @if (discountOf(item) > 0) {
+                <span class="stage-old">{{ item.oldPrice | currency }}</span>
+              }
+            </span>
+          </span>
+        </a>
+      }
+    }
+  </div>
+</section>
+
+<!-- Categories: a list of big names. Each row links to the shop filtered by that category -->
+<section class="section container" id="categories" aria-labelledby="categories-title">
+  <div class="section-head">
+    <h2 class="section-title" id="categories-title">Shop by category</h2>
+  </div>
+
+  @if (loadingCategories) {
+    <div class="category-list" aria-hidden="true">
+      @for (n of [1, 2, 3]; track n) {
+        <div class="skeleton category-skeleton"></div>
+      }
+    </div>
+  } @else if (categoriesError) {
+    <div class="state-box" role="alert">
+      <p>Could not load the categories.</p>
+      <button type="button" class="btn btn-outline-dark btn-sm" (click)="loadCategories()">Try again</button>
+    </div>
+  } @else if (categories.length === 0) {
+    <div class="state-box"><p>No categories yet.</p></div>
+  } @else {
+    <ul class="category-list">
+      @for (category of categories; track category.id) {
+        <li>
+          <a class="category-row" routerLink="/shop" [queryParams]="{ category: category.id }">
+            <span class="category-name">{{ category.name }}</span>
+            @if (category.description) {
+              <span class="category-desc">{{ category.description }}</span>
+            }
+            <span class="material-icons category-arrow" aria-hidden="true">arrow_forward</span>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</section>
+
+<!-- Products -->
+<section class="section container" aria-labelledby="products-title">
+  <div class="section-head">
+    <h2 class="section-title" id="products-title">Our products</h2>
+    <a routerLink="/shop" class="view-all">View all <span class="material-icons" aria-hidden="true">arrow_forward</span></a>
+  </div>
+
+  @if (loadingProducts) {
+    <div class="product-grid">
+      @for (n of skeletons; track n) {
+        <app-product-skeleton></app-product-skeleton>
+      }
+    </div>
+  } @else if (productsError) {
+    <div class="state-box" role="alert">
+      <p>Could not load the products. Please check your connection.</p>
+      <button type="button" class="btn btn-outline-dark btn-sm" (click)="loadProducts()">Try again</button>
+    </div>
+  } @else if (products.length === 0) {
+    <div class="state-box"><p>No products available yet.</p></div>
+  } @else {
+    <div class="product-grid">
+      @for (product of products; track product.id) {
+        <app-shop-item [Products]="product"></app-shop-item>
+      }
+    </div>
+  }
+</section>

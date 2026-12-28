@@ -1,0 +1,87 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <div class="auth-icon" aria-hidden="true"><span class="material-icons">lock</span></div>
+    <h1>Welcome back</h1>
+    <p class="auth-sub">Log in to your account.</p>
+
+    <form [formGroup]="formGroup" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="login-email">Email</label>
+        <input
+          id="login-email"
+          type="email"
+          class="form-control"
+          formControlName="email"
+          autocomplete="email"
+          [class.is-invalid]="_email.invalid && _email.touched"
+        />
+        @if (_email.touched && _email.hasError('required')) {
+          <p class="field-error" role="alert">Email is required.</p>
+        } @else if (_email.touched && _email.hasError('email')) {
+          <p class="field-error" role="alert">Please enter a valid email address.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="login-password">Password</label>
+        <div class="input-group">
+          <input
+            id="login-password"
+            [type]="hide ? 'password' : 'text'"
+            class="form-control"
+            formControlName="password"
+            autocomplete="current-password"
+            [class.is-invalid]="_password.invalid && _password.touched"
+          />
+          <button type="button" class="password-toggle" (click)="togglePasswordVisibility()"
+            [attr.aria-label]="hide ? 'Show password' : 'Hide password'" [attr.aria-pressed]="!hide">
+            <span class="material-icons" aria-hidden="true">{{ hide ? 'visibility' : 'visibility_off' }}</span>
+          </button>
+        </div>
+        @if (_password.touched && _password.hasError('required')) {
+          <p class="field-error" role="alert">Password is required.</p>
+        }
+      </div>
+
+      <div class="text-end mb-4">
+        <button type="button" class="btn btn-link btn-sm p-0" (click)="showForget = !showForget"
+          [attr.aria-expanded]="showForget" aria-controls="forget-box">
+          Forgot your password?
+        </button>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg w-100" [disabled]="submitting">
+        @if (submitting) {
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> Logging in...
+        } @else {
+          Log in
+        }
+      </button>
+    </form>
+
+    @if (showForget) {
+      <div class="forget-box" id="forget-box">
+        <label for="forget-email">Enter your email and we will send you a reset link.</label>
+        <input
+          id="forget-email"
+          type="email"
+          class="form-control mt-2"
+          autocomplete="email"
+          [formControl]="forgetEmail"
+          [class.is-invalid]="forgetEmail.invalid && forgetEmail.touched"
+        />
+        @if (forgetEmail.touched && forgetEmail.hasError('required')) {
+          <p class="field-error" role="alert">Email is required.</p>
+        } @else if (forgetEmail.touched && forgetEmail.hasError('email')) {
+          <p class="field-error" role="alert">Please enter a valid email address.</p>
+        }
+        <button type="button" (click)="sendForgetPasswordEmail()" class="btn btn-outline-dark mt-3 w-100"
+          [disabled]="sendingReset">
+          {{ sendingReset ? 'Sending...' : 'Send reset link' }}
+        </button>
+      </div>
+    }
+
+    <p class="auth-switch">New here? <a routerLink="/account/register">Create an account</a></p>
+  </div>
+</section>

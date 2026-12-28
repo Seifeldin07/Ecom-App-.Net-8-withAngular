@@ -1,0 +1,27 @@
+<article class="product-card">
+  <a class="plate" [routerLink]="['/shop', Products.id]" [attr.aria-label]="'View ' + Products.name">
+    <img [src]="imageUrl" [alt]="Products.name" loading="lazy" (error)="onImageError($event)" />
+    @if (discount > 0) {
+      <span class="discount-badge">{{ discount }}% off</span>
+    }
+  </a>
+
+  <div class="info">
+    <p class="category">{{ Products.categoryName }}</p>
+    <h3 class="title">
+      <a [routerLink]="['/shop', Products.id]">{{ Products.name }}</a>
+    </h3>
+
+    <div class="prices">
+      <span class="price-new">{{ Products.newPrice | currency }}</span>
+      @if (discount > 0) {
+        <span class="price-old">{{ Products.oldPrice | currency }}</span>
+      }
+    </div>
+
+    <!-- Quick add to cart -->
+    <button type="button" class="add-btn" (click)="SetBasketvalue()">
+      <span class="material-icons" aria-hidden="true">add</span> Add to cart
+    </button>
+  </div>
+</article>

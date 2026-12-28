@@ -1,0 +1,147 @@
+/* AI: basket page. Colors/spacing come from the variables in styles.scss. */
+
+.items {
+  list-style: none;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  border-top: 1px solid var(--color-text);
+}
+
+/* One basket line. Desktop: image | info | quantity | total | remove */
+.item {
+  display: grid;
+  grid-template-columns: 104px 1fr auto auto auto;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.item-image {
+  display: block;
+  width: 104px;
+  height: 104px;
+  background: var(--color-plate);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.item-name {
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  &:hover {
+    color: var(--color-link);
+  }
+}
+
+.item-category {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.item-price {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.item-total {
+  min-width: 6.5rem;
+  text-align: right;
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.remove {
+  display: inline-flex;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: var(--color-surface-alt);
+    color: var(--color-danger);
+  }
+}
+
+.continue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.summary {
+  position: sticky;
+  top: 5.5rem;
+  padding: var(--space-5);
+}
+
+/* Phone: image | info | remove on the first row, quantity | total on the second */
+@media (max-width: 575.98px) {
+  .item {
+    grid-template-columns: 80px 1fr auto;
+    gap: var(--space-3);
+  }
+  .item-image {
+    grid-column: 1;
+    grid-row: 1;
+    width: 80px;
+    height: 80px;
+  }
+  .item-info {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .remove {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+  }
+  .qty {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    justify-self: start;
+  }
+  .item-total {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}
+
+/* ---------- Loading skeleton ---------- */
+.row-skeleton {
+  height: 130px;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-md);
+}
+.summary-skeleton {
+  height: 260px;
+  border-radius: var(--radius-lg);
+}

@@ -1,0 +1,162 @@
+<!-- Page title -->
+<header class="page-head">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Shop</li>
+      </ol>
+    </nav>
+    <h1>{{ selectedCategoryName || 'All products' }}</h1>
+    <p>Search, filter and sort our electronics.</p>
+  </div>
+</header>
+
+<div class="container page-body">
+  <div class="row g-5">
+    <!-- Filters: a sidebar on desktop, a drawer on mobile -->
+    @if (filtersOpen) {
+      <div class="drawer-backdrop d-lg-none" (click)="closeFilters()"></div>
+    }
+
+    <aside class="col-lg-3 filters-col" id="filters" aria-label="Filters" [class.open]="filtersOpen">
+      <div class="filters-card">
+        <div class="filters-head">
+          <h2>Filters</h2>
+          <button type="button" class="btn-close d-lg-none" aria-label="Close filters" (click)="closeFilters()"></button>
+        </div>
+
+        <h3 class="filters-title">Categories</h3>
+        <ul class="category-list">
+          <li>
+            <button type="button" [class.active]="!productParam.categoriesId"
+              [attr.aria-current]="!productParam.categoriesId ? 'true' : null" (click)="SelecteId(0)">
+              All categories
+            </button>
+          </li>
+          @for (item of categories; track item.id) {
+            <li>
+              <button type="button" [class.active]="item.id === productParam.categoriesId"
+                [attr.aria-current]="item.id === productParam.categoriesId ? 'true' : null"
+                (click)="SelecteId(item.id)">
+                {{ item.name }}
+              </button>
+            </li>
+          }
+        </ul>
+
+        @if (hasFilters) {
+          <button type="button" class="btn btn-outline-dark w-100 mt-4" (click)="clearFilters()">
+            <span class="material-icons" aria-hidden="true">filter_alt_off</span> Clear filters
+          </button>
+        }
+      </div>
+    </aside>
+
+    <!-- Products -->
+    <section class="col-lg-9" #results aria-label="Products">
+      <!-- Toolbar: search, sort, filters button -->
+      <div class="toolbar">
+        <form class="search-box" role="search" (submit)="$event.preventDefault(); OnSearch(search.value)">
+          <label for="shop-search" class="visually-hidden">Search products</label>
+          <span class="material-icons search-icon" aria-hidden="true">search</span>
+          <input #search id="shop-search" type="search" class="form-control" placeholder="Search products..."
+            [value]="productParam.search" />
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+
+        <div class="toolbar-row">
+          <button type="button" class="btn btn-outline-dark d-lg-none" (click)="openFilters()"
+            aria-controls="filters" [attr.aria-expanded]="filtersOpen">
+            <span class="material-icons" aria-hidden="true">tune</span> Filters
+          </button>
+
+          <div class="sort-box">
+            <label for="shop-sort">Sort by</label>
+            <select id="shop-sort" class="form-select" (change)="SortingByPrice($event)">
+              @for (item of sortingOptions; track item.value) {
+                <option [value]="item.value" [selected]="item.value === productParam.sortSelected">{{ item.name }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result count + the active filters (each one can be removed) -->
+      <div class="result-info" aria-live="polite">
+        @if (!loading && !errorMessage) {
+          @if (TotalCount > 0) {
+            <span>Showing <strong>{{ firstItem }}-{{ lastItem }}</strong> of <strong>{{ TotalCount }}</strong> products</span>
+          } @else {
+            <span>0 products</span>
+          }
+        } @else {
+          <span>&nbsp;</span>
+        }
+      </div>
+
+      @if (productParam.categoriesId || productParam.search) {
+        <div class="chips">
+          @if (productParam.categoriesId && selectedCategoryName) {
+            <span class="chip">
+              {{ selectedCategoryName }}
+              <button type="button" (click)="SelecteId(0)" [attr.aria-label]="'Remove category ' + selectedCategoryName">
+                <span class="material-icons" aria-hidden="true">close</span>
+              </button>
+            </span>
+          }
+          @if (productParam.search) {
+            <span class="chip">
+              Search: "{{ productParam.search }}"
+              <button type="button" (click)="clearSearch()" aria-label="Remove search">
+                <span class="material-icons" aria-hidden="true">close</span>
+              </button>
+            </span>
+          }
+          <button type="button" class="btn btn-link btn-sm" (click)="clearFilters()">Clear all</button>
+        </div>
+      }
+
+      @if (loading) {
+        <div class="shop-grid" aria-busy="true" aria-label="Loading products">
+          @for (n of skeletons; track n) {
+            <app-product-skeleton></app-product-skeleton>
+          }
+        </div>
+      } @else if (errorMessage) {
+        <div class="state-box" role="alert">
+          <span class="material-icons state-icon" aria-hidden="true">cloud_off</span>
+          <h2>Something went wrong</h2>
+          <p>{{ errorMessage }}</p>
+          <button class="btn btn-primary" type="button" (click)="getAllProducts()">Try again</button>
+        </div>
+      } @else if (products.length === 0) {
+        <div class="state-box">
+          <span class="material-icons state-icon" aria-hidden="true">search_off</span>
+          <h2>No products found</h2>
+          <p>Try another search word or category.</p>
+          @if (hasFilters) {
+            <button class="btn btn-primary" type="button" (click)="clearFilters()">Clear filters</button>
+          }
+        </div>
+      } @else {
+        <div class="shop-grid">
+          @for (item of products; track item.id) {
+            <app-shop-item [Products]="item"></app-shop-item>
+          }
+        </div>
+
+        @if (TotalCount > productParam.pageSize) {
+          <div class="d-flex justify-content-center mt-5">
+            <app-pagnation
+              [pageSize]="productParam.pageSize"
+              [totalCount]="TotalCount"
+              [pageNumber]="productParam.pageNumber"
+              (pagechanged)="OnChangePage($event)">
+            </app-pagnation>
+          </div>
+        }
+      }
+    </section>
+  </div>
+</div>

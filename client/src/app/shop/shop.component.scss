@@ -1,0 +1,243 @@
+/* AI: the shop page. Colors, spacing and radius come from the variables in styles.scss. */
+
+/* ---------- Filters ---------- */
+.filters-card {
+  padding-top: var(--space-2);
+}
+
+/* the grid of product cards: big photos, the number of columns follows the width */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-7) var(--space-5);
+}
+
+.filters-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+
+  h2 {
+    font-size: 2rem;
+    margin: 0;
+  }
+}
+
+.filters-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-bottom: var(--space-2);
+}
+
+.category-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+
+  button {
+    width: 100%;
+    text-align: left;
+    padding: var(--space-2) 0 var(--space-2) var(--space-3);
+    border: 0;
+    border-left: 4px solid transparent;
+    background: transparent;
+    color: var(--color-text);
+    font-weight: 500;
+    transition: border-color 0.15s ease;
+
+    &:hover {
+      border-left-color: var(--color-border);
+    }
+
+    /* the chosen category: bold, with an orange bar */
+    &.active {
+      border-left-color: var(--color-accent);
+      font-weight: 700;
+    }
+  }
+}
+
+/* Desktop: the sidebar stays visible while scrolling (under the sticky navbar) */
+@media (min-width: 992px) {
+  .filters-col {
+    position: sticky;
+    top: 5.5rem;
+    align-self: flex-start;
+  }
+  .filters-head .btn-close {
+    display: none;
+  }
+}
+
+/* Mobile / tablet: the sidebar becomes a drawer that slides in from the left */
+@media (max-width: 991.98px) {
+  .filters-col {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(320px, 85vw);
+    z-index: 1050;
+    padding: 0;
+    margin-top: 0; /* Bootstrap's .row gutter adds a top margin to columns */
+    overflow-y: auto;
+    background: var(--color-surface);
+    transform: translateX(-100%);
+    visibility: hidden; /* closed drawer must not be reachable with the Tab key */
+    transition: transform 0.25s ease, visibility 0.25s;
+
+    &.open {
+      transform: translateX(0);
+      visibility: visible;
+      box-shadow: var(--shadow-lg);
+    }
+  }
+
+  .filters-card {
+    min-height: 100%;
+    padding: var(--space-5);
+  }
+
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background: rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  gap: var(--space-2);
+  flex: 1 1 280px;
+  max-width: 460px;
+
+  .form-control {
+    height: 2.75rem;
+    padding-left: 3rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-alt);
+
+    &:focus {
+      background: var(--color-surface);
+      border-color: var(--color-text);
+      box-shadow: none;
+    }
+  }
+
+  .search-icon {
+    position: absolute;
+    left: var(--space-4);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-muted);
+    pointer-events: none;
+  }
+}
+
+.toolbar-row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.sort-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  label {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Result info + chips ---------- */
+.result-info {
+  color: var(--color-muted);
+  margin-bottom: var(--space-3);
+  min-height: 1.5rem;
+
+  strong {
+    color: var(--color-text);
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  button {
+    display: inline-flex;
+    border: 0;
+    border-radius: 50%;
+    padding: 2px;
+    background: transparent;
+    color: inherit;
+
+    &:hover {
+      background: var(--color-border);
+    }
+
+    .material-icons {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+/* phones: the Filters button never wraps, the sort menu takes the rest of the row */
+.toolbar-row {
+  .btn {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 575.98px) {
+  .toolbar-row {
+    width: 100%;
+  }
+  .sort-box {
+    flex: 1;
+    min-width: 0;
+
+    .form-select {
+      min-width: 0;
+    }
+  }
+}
+
+/* the sort menu is a pill too */
+.sort-box .form-select {
+  border-radius: var(--radius-pill);
+  border-color: var(--color-text);
+  padding-left: var(--space-4);
+}

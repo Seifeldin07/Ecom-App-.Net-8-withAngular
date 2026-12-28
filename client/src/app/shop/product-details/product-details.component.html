@@ -1,0 +1,116 @@
+<div class="container page-body">
+  @if (loading) {
+    <!-- Loading: grey boxes in the same places as the real content -->
+    <div class="row g-5" aria-busy="true" aria-label="Loading product">
+      <div class="col-md-6">
+        <div class="skeleton gallery-skeleton"></div>
+      </div>
+      <div class="col-md-6">
+        <div class="skeleton line short"></div>
+        <div class="skeleton line title"></div>
+        <div class="skeleton line"></div>
+        <div class="skeleton line price"></div>
+        <div class="skeleton line button"></div>
+      </div>
+    </div>
+  } @else if (errorMessage) {
+    <div class="state-box" role="alert">
+      <span class="material-icons state-icon" aria-hidden="true">error_outline</span>
+      <h2>{{ errorMessage }}</h2>
+      <a routerLink="/shop" class="btn btn-primary">Back to shop</a>
+    </div>
+  } @else if (product) {
+    <!-- Breadcrumbs -->
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+        <li class="breadcrumb-item"><a routerLink="/shop">Shop</a></li>
+        <li class="breadcrumb-item">
+          <a routerLink="/shop" [queryParams]="categoryId ? { category: categoryId } : null">{{ product.categoryName }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+      </ol>
+    </nav>
+
+    <div class="row g-5">
+      <!-- Gallery -->
+      <div class="col-md-6">
+        <div class="gallery-main">
+          @if (selectedImage) {
+            <app-image-zoom [src]="selectedImage" [alt]="product.name"></app-image-zoom>
+          } @else {
+            <img src="assets/images/placeholder.svg" class="no-image" alt="No image available">
+          }
+          @if (discount > 0) {
+            <span class="discount-badge">{{ discount }}% off</span>
+          }
+        </div>
+
+        @if (images.length > 1) {
+          <div class="thumbs" role="group" aria-label="Product photos">
+            @for (image of images; track $index) {
+              <button type="button" class="thumb" [class.active]="image === selectedImage"
+                [attr.aria-current]="image === selectedImage ? 'true' : null"
+                [attr.aria-label]="'Show photo ' + ($index + 1)" (click)="selectImage(image)">
+                <img [src]="image" alt="" loading="lazy">
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Info -->
+      <div class="col-md-6">
+        <p class="category">{{ product.categoryName }}</p>
+        <h1 class="product-title">{{ product.name }}</h1>
+
+        <div class="prices">
+          <span class="price-new">{{ product.newPrice | currency }}</span>
+          @if (discount > 0) {
+            <span class="price-old">{{ product.oldPrice | currency }}</span>
+            <span class="save">You save {{ product.oldPrice - product.newPrice | currency }}</span>
+          }
+        </div>
+
+        <!-- Quantity selector -->
+        <p class="label" id="qty-label">Quantity</p>
+        <div class="qty" role="group" aria-labelledby="qty-label">
+          <button type="button" (click)="decrementBasket()" [disabled]="quantity <= 1" aria-label="Decrease quantity">
+            <span class="material-icons" aria-hidden="true">remove</span>
+          </button>
+          <span class="qty-value" aria-live="polite">{{ quantity }}</span>
+          <button type="button" (click)="incrementBasket()" [disabled]="quantity >= maxQuantity" aria-label="Increase quantity">
+            <span class="material-icons" aria-hidden="true">add</span>
+          </button>
+        </div>
+        @if (quantity >= maxQuantity) {
+          <p class="text-muted small mt-2 mb-0">Maximum {{ maxQuantity }} per order.</p>
+        }
+
+        <div class="actions">
+          <button type="button" (click)="AddToBasket()" class="btn btn-primary btn-lg">
+            <span class="material-icons" aria-hidden="true">add_shopping_cart</span> Add to cart
+          </button>
+          <a routerLink="/basket" class="btn btn-outline-dark btn-lg">View basket</a>
+        </div>
+
+        <section class="description" aria-labelledby="desc-title">
+          <h2 id="desc-title">Product details</h2>
+          <p>{{ product.description }}</p>
+        </section>
+      </div>
+    </div>
+
+    <!-- Similar products: real products from the same category -->
+    @if (similarProducts.length > 0) {
+      <section class="similar" aria-labelledby="similar-title">
+        <h2 class="section-title" id="similar-title">Similar products</h2>
+        <div class="similar-grid">
+          @for (item of similarProducts; track item.id) {
+            <app-shop-item [Products]="item"></app-shop-item>
+          }
+        </div>
+      </section>
+    }
+  }
+</div>
