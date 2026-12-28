@@ -64,7 +64,7 @@ namespace Ecom.API.Middleware
 
             if(dateNow- timesTamp<_ratelimitWindow)
             {
-                if(count>=8)
+                if(count>=100) // كانت 8 كل 30 ثانية والموقع كان بيقف
                 {
                     return false;   
                 }
