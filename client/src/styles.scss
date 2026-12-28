@@ -1,0 +1,675 @@
+@import 'material-icons/iconfont/material-icons.css';
+
+/* ==========================================================================
+   AI: DESIGN SYSTEM - change the look of the whole site from this one block.
+   Light theme = :root. Dark theme = [data-bs-theme='dark'] (set by the toggle).
+   ========================================================================== */
+:root,
+[data-bs-theme='light'] {
+  /* Colors */
+  /* AI: new look = white paper, black ink, ONE bold accent ("signal orange").
+     Buttons are black, the orange is only for the few things that must be noticed. */
+  --color-navy: #000000; /* old name kept: it now means "ink", the text color used ON the orange */
+  --color-primary: #000000; /* main buttons */
+  --color-on-primary: #ffffff; /* text on main buttons */
+  --color-primary-hover: #2b2b2b;
+  --color-primary-soft: #f2f2f2;
+  --color-accent: #ff4f00;
+  --color-accent-hover: #e04500;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f3f3f3;
+  --color-plate: #f1f1f1; /* the soft grey "stage" behind every product photo */
+  --color-text: #141414;
+  --color-muted: #5c5c5c;
+  --color-border: #e4e4e4;
+  --color-link: #c23b00; /* orange-red that is still readable as small text on white */
+  --color-success: #15803d;
+  --color-danger: #dc2626;
+
+  /* Font: Archivo. --font-display = same family, condensed width, used for big headlines and prices */
+  --font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
+
+  /* Spacing scale (4px steps): use these instead of random pixel values */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Rounded corners */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1.5rem; /* big photo stages */
+  --radius-pill: 999px;
+
+  /* Shadows are rare in this look: only floating things (menus, drawers) use them */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.14);
+
+  /* Make Bootstrap use our variables */
+  --bs-body-bg: var(--color-bg);
+  --bs-body-color: var(--color-text);
+  --bs-body-font-family: var(--font-sans);
+  --bs-secondary-color: var(--color-muted);
+  --bs-emphasis-color: var(--color-text);
+  --bs-secondary-bg: var(--color-surface-alt);
+  --bs-tertiary-bg: var(--color-surface-alt);
+  --bs-border-color: var(--color-border);
+  --bs-border-radius: var(--radius-sm);
+  --bs-primary: #000000;
+  --bs-primary-rgb: 0, 0, 0;
+  --bs-link-color: var(--color-link);
+  --bs-link-color-rgb: 194, 59, 0;
+  --bs-link-hover-color: #8f2b00;
+  --bs-link-hover-color-rgb: 143, 43, 0;
+}
+
+[data-bs-theme='dark'] {
+  /* AI: dark mode = black paper, white ink, same orange. Buttons turn white. */
+  --color-primary: #f5f5f5;
+  --color-on-primary: #000000;
+  --color-primary-hover: #d9d9d9;
+  --color-primary-soft: #232323;
+  --color-bg: #0a0a0a;
+  --color-surface: #141414;
+  --color-surface-alt: #1e1e1e;
+  --color-plate: #ececec; /* photos keep a light stage, so white product shots still look right */
+  --color-text: #f5f5f5;
+  --color-muted: #a3a3a3;
+  --color-border: #2c2c2c;
+  --color-link: #ff7a3d;
+  --color-success: #4ade80;
+  --color-danger: #f87171;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.65);
+
+  --bs-primary: #f5f5f5;
+  --bs-primary-rgb: 245, 245, 245;
+  --bs-link-color-rgb: 255, 122, 61;
+  --bs-link-hover-color: #ffa070;
+  --bs-link-hover-color-rgb: 255, 160, 112;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* AI: big headlines use the condensed width of Archivo: tall, tight, strong. */
+h1, h2, .display-type {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+}
+
+/* AI: roomier page edges (1.5rem each side). Also needed so the wide Bootstrap row gutters (g-5)
+   and the orange hover rows on the home page do not make the page scroll sideways on phones. */
+.container {
+  --bs-gutter-x: 3rem;
+}
+
+/* The page is a column: header, main (grows), footer. So the footer stays at the bottom. */
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Keyboard users always see where they are */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.material-icons {
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Bootstrap components, restyled with our variables
+   ========================================================================== */
+.btn {
+  --bs-btn-border-radius: var(--radius-pill);
+  --bs-btn-font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+
+.btn-primary {
+  --bs-btn-color: var(--color-on-primary);
+  --bs-btn-hover-color: var(--color-on-primary);
+  --bs-btn-active-color: var(--color-on-primary);
+  --bs-btn-disabled-color: var(--color-on-primary);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-bg: var(--color-primary-hover);
+  --bs-btn-active-border-color: var(--color-primary-hover);
+  --bs-btn-disabled-bg: var(--color-primary);
+  --bs-btn-disabled-border-color: var(--color-primary);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--color-link);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-on-primary);
+  --bs-btn-active-color: var(--color-on-primary);
+  --bs-btn-active-bg: var(--color-primary);
+  --bs-btn-active-border-color: var(--color-primary);
+}
+
+/* Orange call-to-action button (black text on orange: readable, and it is the brand look) */
+.btn-accent {
+  --bs-btn-color: var(--color-navy);
+  --bs-btn-bg: var(--color-accent);
+  --bs-btn-border-color: var(--color-accent);
+  --bs-btn-hover-color: var(--color-navy);
+  --bs-btn-hover-bg: var(--color-accent-hover);
+  --bs-btn-hover-border-color: var(--color-accent-hover);
+  --bs-btn-active-color: var(--color-navy);
+  --bs-btn-active-bg: var(--color-accent-hover);
+}
+
+/* Outlined ink button (secondary action): black outline, fills black on hover. Works in dark mode too. */
+.btn-outline-dark {
+  --bs-btn-color: var(--color-text);
+  --bs-btn-border-color: var(--color-text);
+  --bs-btn-hover-color: var(--color-bg);
+  --bs-btn-hover-bg: var(--color-text);
+  --bs-btn-hover-border-color: var(--color-text);
+  --bs-btn-active-color: var(--color-bg);
+  --bs-btn-active-bg: var(--color-text);
+  --bs-btn-active-border-color: var(--color-text);
+}
+
+.btn-dark {
+  --bs-btn-bg: var(--color-navy);
+  --bs-btn-border-color: var(--color-navy);
+  --bs-btn-hover-bg: #2b2b2b;
+  --bs-btn-hover-border-color: #2b2b2b;
+}
+
+[data-bs-theme='dark'] .btn-dark {
+  --bs-btn-bg: var(--color-surface-alt);
+  --bs-btn-border-color: var(--color-border);
+  --bs-btn-hover-bg: var(--color-border);
+  --bs-btn-hover-border-color: var(--color-border);
+}
+
+.card {
+  --bs-card-bg: var(--color-surface);
+  --bs-card-border-color: var(--color-border);
+  --bs-card-border-radius: var(--radius-md);
+}
+
+.form-control,
+.form-select {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  border-radius: var(--radius-sm);
+  &:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 0.2rem rgba(255, 79, 0, 0.25);
+  }
+}
+
+.list-group {
+  --bs-list-group-bg: var(--color-surface);
+  --bs-list-group-border-color: var(--color-border);
+  --bs-list-group-active-bg: var(--color-primary);
+  --bs-list-group-active-border-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Small helpers used by many pages
+   ========================================================================== */
+.section {
+  padding-block: var(--space-7);
+}
+
+.section-title {
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  margin: 0;
+}
+
+.section-subtitle {
+  color: var(--color-muted);
+  margin: var(--space-1) 0 0;
+}
+
+.text-muted {
+  color: var(--color-muted) !important;
+}
+
+/* Loading placeholder ("skeleton"): a grey box with a moving shine */
+.skeleton {
+  background: linear-gradient(90deg, var(--color-surface-alt) 25%, var(--color-border) 50%, var(--color-surface-alt) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shine 1.4s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes skeleton-shine {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* For screen readers only (the text is hidden visually but still read aloud) */
+.visually-hidden-focusable:focus {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 2000;
+  background: var(--color-accent);
+  color: var(--color-navy);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   AI: shared page pieces (used by shop, product details, basket, forms...)
+   ========================================================================== */
+
+/* Top band of an inner page: title + short text (+ breadcrumb) */
+.page-head {
+  padding-block: var(--space-6) var(--space-4);
+
+  h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 0.95;
+    margin: 0;
+  }
+  p {
+    max-width: 34rem;
+    font-size: 1.1rem;
+    color: var(--color-muted);
+    margin: var(--space-3) 0 0;
+  }
+}
+
+/* The body of an inner page, below .page-head */
+.page-body {
+  padding-block: var(--space-6) var(--space-8);
+}
+
+/* AI: a light grey panel. It stays light in dark mode, so everything inside gets the light-theme colors. */
+.on-plate,
+.auth-card,
+.state-box {
+  background: var(--color-plate);
+  border-radius: var(--radius-lg);
+  color: #141414;
+  --color-text: #141414;
+  --color-muted: #5c5c5c;
+  --color-link: #c23b00;
+  --color-primary: #000;
+  --color-on-primary: #fff;
+  --color-primary-hover: #2b2b2b;
+  --color-bg: #f1f1f1;
+  --color-border: #d6d6d6;
+  --color-surface-alt: #e6e6e6;
+  --color-danger: #dc2626;
+  --color-success: #15803d;
+  --bs-link-color-rgb: 194, 59, 0;
+  --bs-link-hover-color-rgb: 143, 43, 0;
+}
+
+/* Empty / error / "coming soon" boxes: same look on every page */
+.state-box {
+  padding: var(--space-7) var(--space-5);
+  text-align: center;
+  color: var(--color-muted);
+
+  .state-icon {
+    font-size: 3rem;
+    color: var(--color-text);
+  }
+  h2 {
+    font-size: 2rem;
+    color: var(--color-text);
+    margin: var(--space-2) 0;
+  }
+  p {
+    margin-bottom: var(--space-4);
+  }
+}
+
+.breadcrumb {
+  --bs-breadcrumb-divider-color: var(--color-muted);
+  --bs-breadcrumb-item-active-color: var(--color-muted);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-4);
+
+  a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-border);
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      text-decoration-color: var(--color-accent);
+    }
+  }
+}
+
+/* Pager (ngx-bootstrap): use our primary color */
+.pagination {
+  --bs-pagination-color: var(--color-text);
+  --bs-pagination-bg: transparent;
+  --bs-pagination-border-color: transparent;
+  --bs-pagination-hover-bg: var(--color-surface-alt);
+  --bs-pagination-hover-color: var(--color-text);
+  --bs-pagination-hover-border-color: transparent;
+  --bs-pagination-focus-color: var(--color-text);
+  --bs-pagination-focus-bg: var(--color-surface-alt);
+  --bs-pagination-active-bg: var(--color-primary);
+  --bs-pagination-active-color: var(--color-on-primary);
+  --bs-pagination-active-border-color: var(--color-primary);
+  --bs-pagination-disabled-bg: transparent;
+  --bs-pagination-disabled-color: var(--color-muted);
+  --bs-pagination-disabled-border-color: transparent;
+  --bs-pagination-border-radius: var(--radius-pill);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1);
+
+  .page-link {
+    min-width: 2.75rem;
+    text-align: center;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+  }
+}
+
+/* AI: quantity selector [-] 1 [+] (product page and basket) */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-pill);
+  background: transparent;
+
+  button {
+    display: inline-flex;
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    border-radius: var(--radius-pill);
+
+    &:hover:not(:disabled) {
+      background: var(--color-surface-alt);
+    }
+    &:disabled {
+      opacity: 0.4;
+    }
+  }
+}
+
+.qty-value {
+  min-width: 3rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+
+/* ==========================================================================
+   AI: login / register / reset password / activation all use this one card design
+   ========================================================================== */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-7) var(--space-4) var(--space-8);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  align-self: flex-start;
+  padding: var(--space-6);
+
+  h1 {
+    font-size: clamp(2.6rem, 8vw, 3.6rem);
+    line-height: 0.95;
+    margin-bottom: var(--space-2);
+  }
+  .auth-sub {
+    color: var(--color-muted);
+    margin-bottom: var(--space-5);
+  }
+
+  /* inputs are white on the grey panel */
+  .form-control,
+  .form-select {
+    height: 3rem;
+    background: #fff;
+    border-color: transparent;
+    border-radius: var(--radius-md);
+
+    &:focus {
+      border-color: #000;
+      box-shadow: none;
+    }
+  }
+}
+
+/* Round icon at the top of the card */
+.auth-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 0 var(--space-4);
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+
+  .material-icons {
+    font-size: 1.8rem;
+  }
+  &.success {
+    background: #15803d;
+    color: #fff;
+  }
+  &.danger {
+    background: #dc2626;
+    color: #fff;
+  }
+}
+
+/* One form field: label + input + message */
+.field {
+  margin-bottom: var(--space-4);
+
+  label {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .field-hint {
+    margin: var(--space-1) 0 0;
+    font-size: 0.82rem;
+    color: var(--color-muted);
+  }
+  .field-error {
+    margin: var(--space-1) 0 0;
+    font-size: 0.85rem;
+    color: var(--color-danger);
+  }
+}
+
+/* The eye button next to a password field */
+.password-toggle {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: #fff;
+  color: var(--color-muted);
+  padding: 0 var(--space-3);
+
+  &:hover {
+    color: var(--color-text);
+  }
+}
+
+.auth-switch {
+  margin: var(--space-5) 0 0;
+  color: var(--color-muted);
+}
+
+
+/* ==========================================================================
+   AI: toast notifications (ngx-toastr). Near-black card, white text, small colored icon + bar.
+   Orange = success / info, amber = warning, red = error (so errors stay clearly different).
+   Bottom-right on desktop, bottom-center on phones.
+   ========================================================================== */
+.toast-container .ngx-toastr {
+  --toast-accent: var(--color-accent);
+  width: 22rem;
+  max-width: calc(100vw - 1.5rem);
+  margin: 0 0 var(--space-2);
+  padding: var(--space-4) var(--space-6) var(--space-4) 3.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 4px solid var(--toast-accent);
+  border-radius: var(--radius-md);
+  background-color: #151515;
+  background-image: none; /* removes the library's white icons */
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.4;
+
+  &:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  /* the round icon on the left (Material Icons, same as the rest of the site) */
+  &::before {
+    content: 'info';
+    position: absolute;
+    left: var(--space-4);
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Material Icons';
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--toast-accent);
+  }
+
+  .toast-title {
+    font-weight: 700;
+  }
+  .toast-message {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .toast-close-button {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-3);
+    float: none;
+    color: #fff;
+    text-shadow: none;
+    opacity: 0.6;
+
+    &:hover,
+    &:focus {
+      color: #fff;
+      opacity: 1;
+    }
+  }
+
+  .toast-progress {
+    height: 3px;
+    background-color: var(--toast-accent);
+    opacity: 0.9;
+  }
+}
+
+.toast-container .ngx-toastr.toast-success {
+  background-color: #151515;
+  --toast-accent: var(--color-accent);
+  &::before { content: 'check_circle'; }
+}
+.toast-container .ngx-toastr.toast-info {
+  background-color: #151515;
+  --toast-accent: #ffffff;
+  &::before { content: 'info'; }
+}
+.toast-container .ngx-toastr.toast-warning {
+  background-color: #151515;
+  --toast-accent: #ffb020;
+  &::before { content: 'warning'; }
+}
+.toast-container .ngx-toastr.toast-error {
+  background-color: #151515;
+  --toast-accent: #ff4d4f;
+  border-color: rgba(255, 77, 79, 0.45); /* a thin red outline: errors are easy to tell apart */
+  &::before { content: 'error'; }
+}
+
+/* Dark page: the toast needs a slightly lighter card and a stronger edge to stand out */
+[data-bs-theme='dark'] .toast-container .ngx-toastr {
+  background-color: #1f1f1f;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+}
+[data-bs-theme='dark'] .toast-container .ngx-toastr.toast-error {
+  border-color: rgba(255, 77, 79, 0.55);
+}
+
+/* Phones: the stack is centered at the bottom */
+@media (max-width: 575.98px) {
+  .toast-container.toast-bottom-right {
+    left: 50%;
+    right: auto;
+    bottom: var(--space-3);
+    transform: translateX(-50%);
+  }
+  .toast-container .ngx-toastr {
+    width: calc(100vw - 1.5rem);
+    max-width: 26rem;
+  }
+}

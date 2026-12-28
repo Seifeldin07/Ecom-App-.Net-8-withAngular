@@ -172,12 +172,14 @@ namespace Ecom.API
 
             app.UseCors("CORSPolicy");
 
+            // الصور قبل الـ middleware علشان ماتتحسبش من الـ rate limit
+            app.UseStaticFiles();
+
             app.UseMiddleware<ExceptionMiddleware>();
 
             app.UseAuthentication();
             app.UseAuthorization();
 
-            app.UseStaticFiles();
 
             app.UseStatusCodePagesWithReExecute("/errors/{0}");
 

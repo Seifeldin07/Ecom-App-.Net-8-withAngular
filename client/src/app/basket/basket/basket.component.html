@@ -1,0 +1,91 @@
+<header class="page-head">
+  <div class="container">
+    <h1>Your basket</h1>
+    @if (basket$ | async; as basket) {
+      @if (basket.basketItems.length > 0) {
+        <p>{{ count(basket.basketItems) }} {{ count(basket.basketItems) === 1 ? 'item' : 'items' }} in your basket</p>
+      }
+    }
+  </div>
+</header>
+
+<div class="container page-body">
+  @if (loading$ | async) {
+    <!-- Loading: so the page never flashes "empty" while the saved basket is loading -->
+    <div class="row g-4" aria-busy="true" aria-label="Loading your basket">
+      <div class="col-lg-8">
+        <div class="skeleton row-skeleton"></div>
+        <div class="skeleton row-skeleton"></div>
+      </div>
+      <div class="col-lg-4"><div class="skeleton summary-skeleton"></div></div>
+    </div>
+  } @else {
+  @if (basket$ | async; as basket) {
+    @if (basket.basketItems.length === 0) {
+      <div class="state-box">
+        <span class="material-icons state-icon" aria-hidden="true">shopping_cart</span>
+        <h2>Your basket is empty</h2>
+        <p>Add some products and they will show up here.</p>
+        <a routerLink="/shop" class="btn btn-primary">Continue shopping</a>
+      </div>
+    } @else {
+      <div class="row g-5">
+        <!-- Items -->
+        <div class="col-lg-8">
+          <ul class="items">
+            @for (item of basket.basketItems; track item.id) {
+              <li class="item">
+                <a class="item-image" [routerLink]="['/shop', item.id]" [attr.aria-label]="'View ' + item.name">
+                  <img [src]="imageUrl(item)" [alt]="item.name" (error)="onImageError($event)">
+                </a>
+
+                <div class="item-info">
+                  <a class="item-name" [routerLink]="['/shop', item.id]">{{ item.name }}</a>
+                  @if (item.category) {
+                    <span class="item-category">{{ item.category }}</span>
+                  }
+                  <span class="item-price">{{ item.price | currency }} each</span>
+                </div>
+
+                <div class="qty" role="group" [attr.aria-label]="'Quantity of ' + item.name">
+                  <button type="button" (click)="DecrementQuantity(item)" aria-label="Decrease quantity">
+                    <span class="material-icons" aria-hidden="true">remove</span>
+                  </button>
+                  <span class="qty-value" aria-live="polite">{{ item.quantity }}</span>
+                  <button type="button" (click)="incrementQuantity(item)" aria-label="Increase quantity">
+                    <span class="material-icons" aria-hidden="true">add</span>
+                  </button>
+                </div>
+
+                <strong class="item-total">{{ item.price * item.quantity | currency }}</strong>
+
+                <button type="button" class="remove" (click)="RemoveBasket(item)" [attr.aria-label]="'Remove ' + item.name">
+                  <span class="material-icons" aria-hidden="true">delete_outline</span>
+                </button>
+              </li>
+            }
+          </ul>
+          <a routerLink="/shop" class="continue">
+            <span class="material-icons" aria-hidden="true">arrow_back</span> Continue shopping
+          </a>
+        </div>
+
+        <!-- Summary -->
+        <div class="col-lg-4">
+          <div class="summary on-plate">
+            <app-order-total></app-order-total>
+            <a routerLink="/checkout" class="btn btn-primary btn-lg w-100 mt-4">Proceed to checkout</a>
+          </div>
+        </div>
+      </div>
+    }
+  } @else {
+    <div class="state-box">
+      <span class="material-icons state-icon" aria-hidden="true">shopping_cart</span>
+      <h2>Your basket is empty</h2>
+      <p>Add some products and they will show up here.</p>
+      <a routerLink="/shop" class="btn btn-primary">Continue shopping</a>
+    </div>
+  }
+  }
+</div>

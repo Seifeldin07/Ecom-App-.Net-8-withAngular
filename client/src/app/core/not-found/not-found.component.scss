@@ -1,0 +1,27 @@
+/* AI: 404 page = one giant condensed number, then the message. No box. */
+.not-found {
+  padding-block: var(--space-7) var(--space-8);
+
+  .code {
+    margin: 0;
+    font-family: var(--font-display);
+    font-stretch: 75%;
+    font-weight: 800;
+    font-size: clamp(9rem, 30vw, 22rem);
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  h1 {
+    margin: var(--space-5) 0 var(--space-2);
+    font-size: clamp(2.4rem, 6vw, 4rem);
+  }
+
+  .text {
+    max-width: 30rem;
+    margin-bottom: var(--space-5);
+    color: var(--color-muted);
+    font-size: 1.1rem;
+  }
+}

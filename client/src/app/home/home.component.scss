@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Home page. White paper, huge condensed type, one orange accent.
+   ========================================================================== */
+
+/* ---- Hero ---- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: var(--space-7);
+  padding-block: var(--space-7) var(--space-8);
+}
+
+.hero-title {
+  margin: 0 0 var(--space-5);
+  font-size: clamp(3.6rem, 9.5vw, 8.5rem);
+  line-height: 0.92;
+  /* AI: the only entrance animation on the page: the headline slides up once. */
+  animation: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+.hero-text {
+  max-width: 30rem;
+  margin: 0 0 var(--space-6);
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* The product "stage": a big soft-grey plate. The photo blends into it (white photo backgrounds vanish). */
+.stage,
+.stage-skeleton {
+  display: block;
+  aspect-ratio: 1 / 1.05;
+  border-radius: var(--radius-lg);
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  color: #000;
+  background: var(--color-plate);
+  text-decoration: none;
+}
+
+.stage-img {
+  position: absolute;
+  inset: 0 0 5.5rem;
+  width: 100%;
+  height: calc(100% - 5.5rem);
+  padding: var(--space-5);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.4s ease;
+}
+
+.stage:hover .stage-img {
+  transform: scale(1.04);
+}
+
+.stage-badge {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  font-weight: 800;
+}
+
+.stage-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.stage-name {
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.stage-prices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.stage-price {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.stage-old {
+  color: #555;
+  text-decoration: line-through;
+  font-size: 0.9rem;
+}
+
+/* ---- Section header ---- */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.section-title {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1;
+}
+
+.view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 700;
+  white-space: nowrap;
+  padding-bottom: 0.2rem;
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: 3px solid var(--color-accent);
+}
+
+/* ---- Categories: big rows. Hover fills the row with orange. ---- */
+.category-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-text);
+}
+
+.category-list li {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.category-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-5);
+  /* AI: negative margin + padding = the text lines up with the title, but the orange hover fill reaches outside */
+  margin-inline: calc(var(--space-4) * -1);
+  padding: var(--space-5) var(--space-4);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-accent);
+    color: #000;
+
+    .category-desc {
+      color: #000;
+    }
+    .category-arrow {
+      transform: translateX(0.4rem);
+    }
+  }
+}
+
+.category-name {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 1;
+}
+
+.category-desc {
+  color: var(--color-muted);
+  max-width: 34rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.category-arrow {
+  font-size: 2rem;
+  transition: transform 0.2s ease;
+}
+
+.category-skeleton {
+  height: 6rem;
+  margin-bottom: var(--space-2);
+}
+
+/* ---- Product grid: big photos, lots of air ---- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-7) var(--space-6);
+}
+
+/* Home sections are spaced a little wider than inner pages */
+.section {
+  padding-block: var(--space-7) var(--space-8);
+}
+
+/* ---- Tablet and phone ---- */
+@media (max-width: 991.98px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding-block: var(--space-6) var(--space-7);
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-5);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-title {
+    font-size: clamp(3.4rem, 19vw, 5rem);
+  }
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+  .category-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2) var(--space-4);
+  }
+  .category-desc {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .category-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}

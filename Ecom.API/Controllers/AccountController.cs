@@ -52,6 +52,19 @@ namespace Ecom.API.Controllers
             return Ok(new ResponseAPI(200, "Logged in successfully"));
         }
 
+        // الـ cookie نوعها HttpOnly فالمسح لازم يحصل من السيرفر
+        [HttpPost("logout")]
+        public IActionResult Logout()
+        {
+            Response.Cookies.Delete("token", new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.None
+            });
+            return Ok(new ResponseAPI(200, "Logged out successfully"));
+        }
+
         [HttpPost("active-account")]
         public async Task<IActionResult> ActiveAccount([FromBody] ActiveAccountDTO accountDTO)
         {

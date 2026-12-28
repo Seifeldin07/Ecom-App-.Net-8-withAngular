@@ -1,0 +1,72 @@
+<header class="page-head">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+        <li class="breadcrumb-item"><a routerLink="/basket">Basket</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+      </ol>
+    </nav>
+    <h1>Checkout</h1>
+  </div>
+</header>
+
+<div class="container page-body">
+  @if (loading$ | async) {
+    <div class="row g-4" aria-busy="true" aria-label="Loading your basket">
+      <div class="col-lg-7"><div class="skeleton box-skeleton"></div></div>
+      <div class="col-lg-5"><div class="skeleton box-skeleton"></div></div>
+    </div>
+  } @else {
+  @if (basket$ | async; as basket) {
+    @if (basket.basketItems.length > 0) {
+      <div class="row g-5">
+        <div class="col-lg-7">
+          <section class="items-box" aria-labelledby="items-title">
+            <h2 id="items-title">Your items</h2>
+            <ul class="lines">
+              @for (item of basket.basketItems; track item.id) {
+                <li>
+                  <span class="name">{{ item.name }} <span class="qty-text">&times; {{ item.quantity }}</span></span>
+                  <strong>{{ item.price * item.quantity | currency }}</strong>
+                </li>
+              }
+            </ul>
+            <a routerLink="/basket" class="btn btn-outline-dark btn-sm">
+              <span class="material-icons" aria-hidden="true">edit</span> Edit basket
+            </a>
+          </section>
+        </div>
+
+        <div class="col-lg-5">
+          <section class="card-box on-plate">
+            <app-order-total></app-order-total>
+            <!-- AI: there is no orders API yet, so we say it clearly instead of faking a payment form -->
+            <div class="coming-soon" role="status">
+              <span class="material-icons" aria-hidden="true">info</span>
+              <div>
+                <strong>Ordering is coming soon.</strong>
+                <p>You cannot place an order yet. Your basket is saved for later.</p>
+              </div>
+            </div>
+            <a routerLink="/shop" class="btn btn-primary w-100">Continue shopping</a>
+          </section>
+        </div>
+      </div>
+    } @else {
+      <ng-container *ngTemplateOutlet="empty"></ng-container>
+    }
+  } @else {
+    <ng-container *ngTemplateOutlet="empty"></ng-container>
+  }
+  }
+
+  <ng-template #empty>
+    <div class="state-box">
+      <span class="material-icons state-icon" aria-hidden="true">shopping_cart</span>
+      <h2>Your basket is empty</h2>
+      <p>There is nothing to check out yet.</p>
+      <a routerLink="/shop" class="btn btn-primary">Go to shop</a>
+    </div>
+  </ng-template>
+</div>

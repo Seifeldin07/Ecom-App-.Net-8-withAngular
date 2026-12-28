@@ -52,7 +52,7 @@ namespace Ecom.API.Controllers
 
 
         [HttpPost("Add-product")]
-        public async Task<IActionResult> Add(AddProductDTO productDTO)
+        public async Task<IActionResult> Add([FromForm] AddProductDTO productDTO)
         {
             try
             {
@@ -67,7 +67,7 @@ namespace Ecom.API.Controllers
         }
 
         [HttpPut("Update-Product")]
-        public async Task<IActionResult> Update(UpdateProductDTO updateProductDTO)
+        public async Task<IActionResult> Update([FromForm] UpdateProductDTO updateProductDTO)
         {
             try
             {

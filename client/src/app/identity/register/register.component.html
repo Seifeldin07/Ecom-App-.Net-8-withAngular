@@ -1,0 +1,72 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <div class="auth-icon" aria-hidden="true"><span class="material-icons">person_add</span></div>
+    <h1>Create your account</h1>
+    <p class="auth-sub">It takes less than a minute.</p>
+
+    <form [formGroup]="fromGroup" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="reg-username">Username</label>
+        <input id="reg-username" type="text" class="form-control" formControlName="username" autocomplete="username"
+          [class.is-invalid]="_username.invalid && _username.touched" />
+        @if (_username.touched && _username.invalid) {
+          <p class="field-error" role="alert">Username is required (at least 6 characters).</p>
+        } @else {
+          <p class="field-hint">At least 6 characters.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="reg-display">Display name</label>
+        <input id="reg-display" type="text" class="form-control" formControlName="DisplayName" autocomplete="name"
+          [class.is-invalid]="_DisplayName.invalid && _DisplayName.touched" />
+        @if (_DisplayName.touched && _DisplayName.invalid) {
+          <p class="field-error" role="alert">Display name is required.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="reg-email">Email</label>
+        <input id="reg-email" type="email" class="form-control" formControlName="email" autocomplete="email"
+          [class.is-invalid]="_email.invalid && _email.touched" />
+        @if (_email.touched && _email.hasError('required')) {
+          <p class="field-error" role="alert">Email is required.</p>
+        } @else if (_email.touched && _email.hasError('email')) {
+          <p class="field-error" role="alert">Please enter a valid email, for example test01&#64;example.com</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="reg-password">Password</label>
+        <div class="input-group">
+          <input id="reg-password" [type]="hide ? 'password' : 'text'" class="form-control"
+            formControlName="password" autocomplete="new-password" aria-describedby="reg-password-help"
+            [class.is-invalid]="_password.invalid && _password.touched" />
+          <button type="button" class="password-toggle" (click)="togglePasswordVisibility()"
+            [attr.aria-label]="hide ? 'Show password' : 'Hide password'" [attr.aria-pressed]="!hide">
+            <span class="material-icons" aria-hidden="true">{{ hide ? 'visibility' : 'visibility_off' }}</span>
+          </button>
+        </div>
+        @if (_password.touched && _password.hasError('required')) {
+          <p class="field-error" role="alert">Password is required.</p>
+        } @else if (_password.touched && _password.hasError('pattern')) {
+          <p class="field-error" role="alert">This password is too weak. Please follow the rules below.</p>
+        }
+        <p class="field-hint" id="reg-password-help">
+          At least 8 characters with one uppercase letter, one lowercase letter, one number and one special
+          character (&#64;$!%*?&amp;).
+        </p>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg w-100" [disabled]="submitting">
+        @if (submitting) {
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> Creating account...
+        } @else {
+          Register
+        }
+      </button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a routerLink="/account/login">Log in</a></p>
+  </div>
+</section>

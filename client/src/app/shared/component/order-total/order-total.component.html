@@ -1,0 +1,21 @@
+<h2 class="summary-title">Order summary</h2>
+@if (basketTotals$ | async; as basketTotals) {
+  <dl class="rows">
+    <div class="row-line">
+      <dt>Subtotal</dt>
+      <dd>{{ basketTotals.subtotal | currency }}</dd>
+    </div>
+    <!-- AI: shown only when the API gives a shipping price (today it is always 0) -->
+    @if (basketTotals.shipping > 0) {
+      <div class="row-line">
+        <dt>Shipping</dt>
+        <dd>{{ basketTotals.shipping | currency }}</dd>
+      </div>
+    }
+    <div class="row-line total">
+      <dt>Total</dt>
+      <dd>{{ basketTotals.total | currency }}</dd>
+    </div>
+  </dl>
+  <p class="note">Shipping is not calculated yet.</p>
+}

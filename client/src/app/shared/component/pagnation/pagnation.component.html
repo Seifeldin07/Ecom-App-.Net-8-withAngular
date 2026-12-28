@@ -1,0 +1,7 @@
+<pagination
+            [itemsPerPage]="pageSize"
+            [totalItems]="totalCount"
+            [ngModel]="pageNumber"
+            (pageChanged)="OnChangePage($event.page)"
+            [boundaryLinks]="true"
+ ></pagination>

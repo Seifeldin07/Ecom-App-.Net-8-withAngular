@@ -1,0 +1,10 @@
+.forget-box {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-md);
+
+  label {
+    font-size: 0.9rem;
+  }
+}
